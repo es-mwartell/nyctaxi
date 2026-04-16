@@ -1,0 +1,17 @@
+version: "3"
+
+vars:
+  PROFILE: msw-mac
+
+tasks:
+  serve:
+    desc: Run the app locally with hot reload
+    cmd: pnpm run dev
+
+  validate:
+    desc: Build, typecheck, lint, and run smoke tests
+    cmd: databricks apps validate --profile {{.PROFILE}}
+
+  deploy:
+    desc: Validate, deploy, and start the app on Databricks (runs validate automatically)
+    cmd: databricks apps deploy --profile {{.PROFILE}}
